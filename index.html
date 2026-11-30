@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusPark | Parking Management</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">P</div><div>CampusPark<small>Campus Parking Management System</small></div></div>
+  <div class="top-actions"><span>Student Parking Portal</span><button class="pill" id="resetBtn" type="button">Reset demo</button></div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div><div class="eyebrow">Smart campus mobility</div><h1>Parking, made simpler.</h1><p>Apply for a campus parking permit, explore parking zones, calculate your pass fee and generate a digital permit — all in one place.</p></div>
+    <div class="demo-tag">● Frontend demo · Sample campus data</div>
+  </section>
+  <section class="stats">
+    <div class="stat"><div class="stat-head">Total parking spaces <span class="stat-icon">▦</span></div><strong id="totalSpaces">360</strong><small>Across all listed zones</small></div>
+    <div class="stat"><div class="stat-head">Spaces available <span class="stat-icon">✓</span></div><strong id="availableSpaces">104</strong><small>Sample live-style count</small></div>
+    <div class="stat"><div class="stat-head">Parking zones <span class="stat-icon">⌖</span></div><strong>3</strong><small>Student and campus areas</small></div>
+    <div class="stat"><div class="stat-head">Your permit <span class="stat-icon">▤</span></div><strong id="permitStatus">Not issued</strong><small id="permitStatusSub">Complete the application</small></div>
+  </section>
+  <nav class="tabs" aria-label="Parking sections">
+    <button class="tab active" data-tab="apply">Apply for permit</button>
+    <button class="tab" data-tab="zones">Parking zones</button>
+    <button class="tab" data-tab="fees">Fee calculator</button>
+    <button class="tab" data-tab="permit">Digital permit</button>
+    <button class="tab" data-tab="verify">Verify permit</button>
+  </nav>
+  <section class="panel active" id="apply">
+    <div class="layout">
+      <div class="card">
+        <h2>Parking permit application</h2><p class="sub">Enter your student and vehicle details. Fields marked * are required.</p>
+        <form id="applicationForm">
+          <div class="form-grid">
+            <div class="field"><label for="studentId">Student ID *</label><input id="studentId" required placeholder="e.g. STU2026012" maxlength="20"></div>
+            <div class="field"><label for="studentName">Student name *</label><input id="studentName" required placeholder="Full name" maxlength="60"></div>
+            <div class="field"><label for="vehicleReg">Vehicle registration number *</label><input id="vehicleReg" required placeholder="e.g. PB10AB1234" maxlength="15" style="text-transform:uppercase"><span class="hint">Enter the registration shown on your vehicle.</span></div>
+            <div class="field"><label for="vehicleType">Vehicle type *</label><select id="vehicleType" required><option value="Two-Wheeler">Two-Wheeler</option><option value="Car">Car</option></select></div>
+            <div class="field"><label for="parkingZone">Preferred parking zone *</label><select id="parkingZone" required><option value="Student Zone A">Student Zone A</option><option value="Girls Hostel Lot">Girls Hostel Lot</option><option value="Academic Block Parking">Academic Block Parking</option></select></div>
+            <div class="field"><label for="passType">Pass duration *</label><select id="passType" required><option value="Semester">Semester pass</option><option value="Annual">Annual pass</option></select></div>
+            <div class="field full"><label for="studentPhoto">Student photo (optional)</label><input id="studentPhoto" type="file" accept="image/*"><span class="hint">Photo preview is local to this page; it is not uploaded to a server.</span></div>
+          </div>
+          <button class="primary full-btn" type="submit">Generate digital permit →</button>
+          <div class="notice" id="applyNotice" role="status"></div>
+        </form>
+      </div>
+      <div class="card"><h2>Campus parking zones</h2><p class="sub">Check the sample capacity before selecting your preferred location.</p><div class="zone-list" id="zoneList"></div><p class="fineprint">Capacity values are example data for this prototype. Connect a backend or database to show actual occupancy and enforce limits.</p></div>
+    </div>
+  </section>
+  <section class="panel" id="zones">
+    <div class="card"><h2>Parking zone directory</h2><p class="sub">Campus locations and sample space availability.</p><div class="zone-list" id="zoneListFull"></div><p class="fineprint">The zone counts are illustrative and do not represent actual campus availability.</p></div>
+  </section>
+  <section class="panel" id="fees">
+    <div class="layout">
+      <div class="card"><h2>Parking fee calculator</h2><p class="sub">Estimate the pass fee based on vehicle type and duration.</p>
+        <div class="field"><label for="calcVehicle">Vehicle type</label><select id="calcVehicle"><option value="Two-Wheeler">Two-Wheeler</option><option value="Car">Car</option></select></div>
+        <div class="fee-options"><button class="fee-option selected" data-duration="Semester"><strong>Semester pass</strong><small>Valid for one semester</small></button><button class="fee-option" data-duration="Annual"><strong>Annual pass</strong><small>Valid for one academic year</small></button></div>
+        <div class="price-box"><span>Estimated pass fee</span><strong id="feeAmount">₹600</strong><small id="feeExplanation">Two-Wheeler · Semester</small></div>
+        <button class="primary full-btn" id="useFee" type="button">Use this pass in application</button>
+      </div>
+      <div class="card"><h2>Fee schedule</h2><p class="sub">Editable sample rates for the frontend demonstration.</p>
+        <div class="zone"><div class="zone-symbol">🏍️</div><div class="zone-main"><strong>Two-Wheeler</strong><small>Semester: ₹600 · Annual: ₹1,000</small></div></div>
+        <div class="zone"><div class="zone-symbol">🚗</div><div class="zone-main"><strong>Car</strong><small>Semester: ₹1,500 · Annual: ₹2,500</small></div></div>
+        <p class="fineprint">These are placeholder amounts. Confirm official campus rates before using this for real applications or payments. This demo does not process payments.</p>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="permit">
+    <div class="permit-wrap">
+      <div class="card"><h2>Your digital parking permit</h2><p class="sub">Your permit appears here after a valid application is submitted.</p><div id="permitEmpty" class="empty-state">▤<br><strong>No permit generated yet</strong><br>Go to “Apply for permit” and submit your details to create a demo permit.</div><div id="permitCard" class="permit" style="display:none">
+        <div class="permit-top"><div><div class="permit-title">CAMPUSPARK · STUDENT PERMIT</div><h2>Campus Parking Pass</h2></div><span class="verified">✓ GENERATED</span></div>
+        <div class="permit-body"><div class="photo" id="permitPhoto">STUDENT<br>PHOTO</div><div class="permit-details" id="permitDetails"></div></div>
+        <div class="permit-number"><div><small>PERMIT NUMBER</small><br><strong id="permitNumber"></strong></div><div style="text-align:right"><small>STATUS</small><br><strong>DEMO ACTIVE</strong></div></div>
+      </div><button class="secondary full-btn" id="printPermit" type="button" style="display:none">Print / Save as PDF</button></div>
+      <div class="card"><h2>Permit information</h2><p class="sub">What this prototype demonstrates.</p><div class="zone"><div class="zone-symbol">🪪</div><div class="zone-main"><strong>Student identity</strong><small>Student ID and name displayed on the pass.</small></div></div><div class="zone"><div class="zone-symbol">🚘</div><div class="zone-main"><strong>Vehicle details</strong><small>Registration number, type and assigned zone.</small></div></div><div class="zone"><div class="zone-symbol">✓</div><div class="zone-main"><strong>Permit number</strong><small>A unique-looking demo number for verification within this browser session.</small></div></div><p class="fineprint">This is not an official permit. A production system should verify student identity, store records securely and issue permit numbers from a trusted server.</p></div>
+    </div>
+  </section>
+  <section class="panel" id="verify">
+    <div class="layout">
+      <div class="card"><h2>Verify a parking permit</h2><p class="sub">Enter the permit number generated in this demo to check its status.</p><form id="verifyForm"><div class="field"><label for="verifyNumber">Permit number</label><input id="verifyNumber" placeholder="e.g. CP-2026-123456" required></div><button class="primary full-btn" type="submit">Verify permit</button></form><div id="verifyResult" class="verify-result" role="status"></div></div>
+      <div class="card"><h2>How verification works</h2><div class="zone"><div class="zone-symbol">1</div><div class="zone-main"><strong>Generate a permit</strong><small>Submit the application form with valid required fields.</small></div></div><div class="zone"><div class="zone-symbol">2</div><div class="zone-main"><strong>Copy the permit number</strong><small>Find it on your digital parking pass.</small></div></div><div class="zone"><div class="zone-symbol">3</div><div class="zone-main"><strong>Check the result</strong><small>The frontend checks the permit currently saved in this browser.</small></div></div><p class="fineprint">This is a client-side demonstration, not secure identity or permit verification.</p></div>
+    </div>
+  </section>
+  <div class="footer">CampusPark prototype · Built with HTML5, CSS and vanilla JavaScript · No framework required</div>
+</main>
+</body>
+</html>
